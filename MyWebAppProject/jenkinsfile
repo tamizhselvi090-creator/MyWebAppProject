@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/tamizhselvi090-creator/MyWebAppProject.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building the project'
+                dir('app') {   // 👈 change "app" to your real folder name where pom.xml is
+                    bat 'mvn clean package'
+                }
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: '**/target/*.jar', fingerprint: true
+            }
+        }
+    }
+}
